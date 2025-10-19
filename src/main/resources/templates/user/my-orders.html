@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>My Orders</title>
+    <link rel="stylesheet" th:href="@{/admin.css}">
+</head>
+<body>
+<header>
+    <!-- Navbar fragment -->
+    <div th:replace="~{fragments/user-navbar :: userNavbar}"></div>
+</header>
+
+<main class="container">
+    <h1>My Orders</h1>
+
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Order ID</th>
+                <th>Date</th>
+                <th>Status</th>
+                <th>Total</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="order : ${orders}">
+                <td th:text="${order.id}"></td>
+                <td th:text="${order.date}"></td> <!-- ✅ match entity -->
+                <td th:text="${order.status}"></td>
+                <td th:text="${order.totalAmount}"></td>
+                <td>
+					<form th:action="@{/user/orders/cancel/{id}(id=${order.id})}" method="post">
+                        <button type="submit">Cancel</button>
+                    </form>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</main>
+</body>
+</html>

@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Update Order</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <h2>Update Order</h2>
+
+<form th:action="@{'/admin/orders/update/' + ${order.id}}" method="post" th:object="${order}">
+        <label>Order ID:</label>
+        <input type="text" th:field="*{id}" readonly /><br><br>
+
+        <label>Status:</label>
+        <select th:field="*{status}">
+            <option value="PENDING">PENDING</option>
+            <option value="PROCESSING">PROCESSING</option>
+            <option value="SHIPPED">SHIPPED</option>
+            <option value="DELIVERED">DELIVERED</option>
+            <option value="CANCELLED">CANCELLED</option>
+        </select><br><br>
+
+        <label>Quantity:</label>
+        <input type="number" th:field="*{quantity}" min="1" /><br><br>
+
+        <label>Total Price:</label>
+        <input type="text" th:field="*{totalPrice}" /><br><br>
+
+        <button type="submit">Update Order</button>
+        <a href="/orders/admin">Cancel</a>
+    </form>
+</body>
+</html>

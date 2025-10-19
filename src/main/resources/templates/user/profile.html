@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Profile</title>
+    <link rel="stylesheet" th:href="@{/admin.css}">
+</head>
+<body style="background-color: #f4f6f8; font-family: Arial, sans-serif;">
+
+<header>
+    <div th:replace="~{fragments/user-navbar :: userNavbar}"></div>
+</header>
+
+<main class="container" style="max-width: 600px; margin: 40px auto; background: white; padding: 30px; border-radius: 12px; box-shadow: 0 6px 15px rgba(0,0,0,0.1);">
+
+    <h1 style="text-align: center; color: #2d6a4f; margin-bottom: 25px;">My Profile</h1>
+
+    <form th:action="@{/user/profile/update}" method="post" style="display: flex; flex-direction: column; gap: 15px;">
+
+        <label style="font-weight: bold; color: #333;">First Name:</label>
+        <input type="text" th:value="${user.firstName}" name="firstName" 
+               style="padding: 10px; border-radius: 6px; border: 1px solid #ccc; font-size: 1rem;">
+
+        <label style="font-weight: bold; color: #333;">Last Name:</label>
+        <input type="text" th:value="${user.lastName}" name="lastName" 
+               style="padding: 10px; border-radius: 6px; border: 1px solid #ccc; font-size: 1rem;">
+
+        <label style="font-weight: bold; color: #333;">Mobile Number:</label>
+        <input type="text" th:value="${user.mbo_No}" name="mbo_No" 
+               style="padding: 10px; border-radius: 6px; border: 1px solid #ccc; font-size: 1rem;">
+
+        <label style="font-weight: bold; color: #333;">Email:</label>
+        <input type="email" th:value="${user.email}" name="email" readonly
+               style="padding: 10px; border-radius: 6px; border: 1px solid #ccc; font-size: 1rem; background-color: #e9ecef;">
+
+        <button type="submit" 
+                style="background-color: #2d6a4f; color: white; padding: 12px; font-size: 1rem; border-radius: 8px; border: none; cursor: pointer; transition: background-color 0.3s ease;">
+            Update Profile
+        </button>
+    </form>
+</main>
+
+</body>
+</html>

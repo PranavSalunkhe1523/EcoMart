@@ -1,0 +1,45 @@
+checkout<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Checkout</title>
+    <link rel="stylesheet" th:href="@{/admin.css}">
+</head>
+<body>
+<header>
+    <div th:replace="~{fragments/user-navbar :: userNavbar}"></div>
+</header>
+
+<main class="container">
+    <h1>Checkout</h1>
+
+    <!-- Cart Summary -->
+    <table border="1" cellpadding="10" cellspacing="0" style="width: 100%; margin-bottom: 20px;">
+        <thead>
+            <tr>
+                <th>Product</th>
+                <th>Qty</th>
+                <th>Price</th>
+                <th>Total</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="item : ${cartItems}">
+                <td th:text="${item.product.name}"></td>
+                <td th:text="${item.quantity}"></td>
+                <td>₹<span th:text="${item.product.price}"></span></td>
+                <td>₹<span th:text="${item.totalPrice}"></span></td>
+            </tr>
+        </tbody>
+    </table>
+
+    <!-- Total Amount -->
+    <h3>Total: ₹<span th:text="${cartTotal}"></span></h3>
+
+    <!-- Place Order Button -->
+<form th:action="@{/user/checkout/place-order}" method="post">
+        <button type="submit" class="btn">Place Order</button>
+    </form>
+</main>
+</body>
+</html>

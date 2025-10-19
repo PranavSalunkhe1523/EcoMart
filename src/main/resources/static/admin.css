@@ -1,0 +1,203 @@
+:root {
+  --green: #2c6e49;
+  --green-2: #3a7f59;
+  --bg: #f7f9fb;
+  --text: #222;
+  --muted: #6b7280;
+  --white: #fff;
+  --red: #dc2626;
+  --border: #e5e7eb;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  color: var(--text);
+  background: var(--bg);
+}
+
+/* Combined Navbar Styles */
+.admin-navbar, .user-navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--green);
+  padding: 12px 18px;
+  color: var(--white);
+}
+
+.admin-navbar .brand, .user-navbar .brand {
+  font-weight: 700;
+  letter-spacing: .3px;
+}
+
+.admin-navbar ul, .user-navbar ul {
+  list-style: none;
+  display: flex;
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+}
+
+.admin-navbar a, .user-navbar a {
+  color: var(--white);
+  text-decoration: none;
+  font-weight: 600;
+  padding: 8px 10px;
+  border-radius: 10px;
+}
+
+.admin-navbar a:hover, .user-navbar a:hover {
+  background: var(--green-2);
+}
+
+/* Layout */
+.container { max-width: 1100px; margin: 24px auto; padding: 0 16px; }
+.page-header { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 16px; }
+
+.footer {
+  text-align: center;
+  color: var(--muted);
+  padding: 30px 0 60px;
+}
+
+/* Cards */
+.admin-cards, .product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+}
+
+.card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 18px;
+  box-shadow: 0 6px 18px rgba(0,0,0,.04);
+}
+
+.card h3 { margin: 0 0 6px; }
+.metric { font-size: 36px; font-weight: 800; }
+
+/* Buttons */
+.btn {
+  display: inline-block;
+  background: var(--green);
+  color: var(--white);
+  text-decoration: none;
+  border: none;
+  padding: 10px 14px;
+  border-radius: 10px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.btn:hover { filter: brightness(1.05); }
+.btn.outline {
+  background: transparent;
+  color: var(--green);
+  border: 2px solid var(--green);
+}
+.btn.danger {
+  background: var(--red);
+}
+
+/* Forms */
+.form, .form-inline {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 18px;
+  box-shadow: 0 6px 18px rgba(0,0,0,.04);
+  margin-bottom: 18px;
+}
+
+.form label { display: block; font-weight: 600; margin: 10px 0 6px; }
+.form input[type="text"],
+.form input[type="number"],
+.form select,
+.form input[type="file"],
+.form-inline input[type="text"] {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  outline: none;
+}
+
+.form-inline {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.form-inline input[type="text"] { max-width: 280px; }
+.image-preview { margin: 12px 0; }
+.thumb { width: 56px; height: 56px; object-fit: cover; border-radius: 8px; border: 1px solid var(--border); }
+.thumb-lg { width: 120px; height: 120px; object-fit: cover; border-radius: 12px; border: 1px solid var(--border); }
+
+/* Tables */
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 6px 18px rgba(0,0,0,.04);
+}
+
+.table th, .table td {
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+}
+
+.table thead th {
+  background: #f3f4f6;
+  font-weight: 800;
+}
+
+.table tbody tr:hover { background: #fafafa; }
+
+/* Product Grid */
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 20px;
+  margin-top: 20px;
+}
+
+.product-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 16px;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+  transition: transform 0.2s;
+}
+
+.product-card:hover {
+  transform: translateY(-5px);
+}
+
+.product-card img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+.logout-btn {
+    background-color: #e74c3c;
+    color: white;
+    border: none;
+    padding: 6px 12px;
+    cursor: pointer;
+    border-radius: 4px;
+}
+
+.logout-btn:hover {
+    background-color: #c0392b;
+}
